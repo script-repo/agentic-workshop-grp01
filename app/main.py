@@ -37,28 +37,52 @@ def page(title: str, content: str) -> str:
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
         "<title>Day 56 - " + html.escape(title) + "</title><style>"
-        "body{font-family:system-ui,sans-serif;margin:clamp(1rem,5vw,3rem);padding-bottom:7rem}"
-        "form{margin:1rem 0;display:flex;flex-direction:column;gap:1rem;max-width:600px}"
-        "input,textarea,select{padding:.5rem;font:inherit;border:1px solid #ccc;border-radius:4px}"
-        "button{padding:.75rem 1rem;background:#4f46e5;color:white;border:none;border-radius:4px;cursor:pointer;width:fit-content}"
-        "button:hover{background:#4338ca}"
-        ".confirmation{padding:1rem;background:#ecfdf5;border:1px solid #4ade80;border-radius:4px;margin:1rem 0}"
-        ".error{padding:1rem;background:#fee2e2;border:1px solid #f87171;border-radius:4px;margin:1rem 0}"
-        ".ticket-display{font-size:1.5rem;font-weight:bold;color:#0f766e}"
-        ".classification{padding:1rem;background:#f0f9ff;border:1px solid #7dd3fc;border-radius:4px;margin:1rem 0}"
-        ".flag{display:inline-block;padding:.25rem .5rem;background:#fecaca;border:1px solid #f87171;border-radius:4px;margin-right:.5rem;margin-bottom:.5rem;font-size:.8rem}"
+        "/* BMO Brand Styling */"
+        "body{font-family:Arial,sans-serif;margin:0;padding:0;background-color:#f5f5f5;color:#333}"
+        "header{background-color:#003E7E;color:white;padding:1rem;box-shadow:0 2px 4px rgba(0,0,0,0.1)}"
+        "header h1{margin:0;font-size:1.5rem}"
+        ".container{max-width:1200px;margin:0 auto;padding:2rem}"
+        "h2{color:#003E7E;margin-top:0}"
+        "form{background:white;padding:2rem;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.1);margin:1rem 0}"
+        "form div{margin-bottom:1rem}"
+        "label{display:block;margin-bottom:0.5rem;font-weight:bold;color:#003E7E}"
+        "input,textarea,select{width:100%;padding:0.75rem;font:inherit;border:1px solid #ccc;border-radius:4px;box-sizing:border-box}"
+        "input:focus,textarea:focus,select:focus{outline:none;border-color:#67B3E6;box-shadow:0 0 0 2px rgba(103,179,230,0.2)}"
+        "button{padding:0.75rem 1.5rem;background-color:#003E7E;color:white;border:none;border-radius:4px;cursor:pointer;font-weight:bold;width:fit-content;margin-top:1rem}"
+        "button:hover{background-color:#002d5b}"
+        "button.secondary{background-color:#67B3E6}"
+        "button.secondary:hover{background-color:#50a0d9}"
+        "a{color:#003E7E;text-decoration:none}"
+        "a:hover{text-decoration:underline}"
+        ".confirmation{padding:1.5rem;background-color:#e8f5e9;border:1px solid #6ECB63;border-radius:4px;margin:1rem 0;box-shadow:0 2px 4px rgba(0,0,0,0.1)}"
+        ".confirmation p{margin:0 0 0.5rem 0}"
+        ".confirmation p:last-child{margin-bottom:0}"
+        ".error{padding:1.5rem;background-color:#ffebee;border:1px solid #f44336;border-radius:4px;margin:1rem 0;box-shadow:0 2px 4px rgba(0,0,0,0.1)}"
+        ".ticket-display{font-size:1.5rem;font-weight:bold;color:#003E7E}"
+        ".classification{padding:1.5rem;background-color:#e3f2fd;border:1px solid #67B3E6;border-radius:4px;margin:1rem 0;box-shadow:0 2px 4px rgba(0,0,0,0.1)}"
+        ".flag{display:inline-block;padding:0.25rem 0.75rem;background-color:#ffebee;border:1px solid #f44336;border-radius:4px;margin-right:0.5rem;margin-bottom:0.5rem;font-size:0.8rem;color:#c62828}"
         ".build-badge{position:fixed;left:max(1rem,env(safe-area-inset-left));"
         "bottom:max(1rem,env(safe-area-inset-bottom));z-index:10;box-sizing:border-box;"
-        "max-width:calc(100vw - 2rem);padding:.65rem .85rem;border:1px solid #bfb0ea;"
-        "border-radius:.65rem;background:#21163a;color:#fff;line-height:1.35;"
-        "box-shadow:0 3px 14px #21163a30;font-size:.8rem;overflow-wrap:anywhere}"
-        ".build-badge code{font-size:.83rem;color:#f0e6ff}"
+        "max-width:calc(100vw - 2rem);padding:0.65rem 0.85rem;border:1px solid #003E7E;"
+        "border-radius:4px;background:#003E7E;color:#fff;line-height:1.35;"
+        "box-shadow:0 3px 14px rgba(0,62,126,0.3);font-size:0.8rem;overflow-wrap:anywhere}"
+        ".build-badge code{font-size:0.83rem;color:#e3f2fd}"
+        ".navigation{background-color:white;padding:1rem;margin-bottom:2rem;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}"
+        ".navigation a{margin-right:1rem;display:inline-block}"
+        ".complaint-details{background:white;padding:2rem;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,0.1);margin:1rem 0}"
+        ".complaint-meta{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #eee}"
+        ".complaint-meta-item{flex:1;min-width:200px}"
+        ".complaint-meta-item strong{display:block;color:#003E7E}"
         "</style></head><body>"
+        "<header>"
         f"<h1>{html.escape(GREETING)}</h1>"
+        "</header>"
+        "<div class='container'>"
         f"<h2>{html.escape(title)}</h2>"
         f"<p>Team: <b>{html.escape(TEAM)}</b></p>"
         "<p><i>Fictional workshop app. Synthetic data only.</i></p>"
         f"{content}"
+        "</div>"
         f"<footer class='build-badge' aria-label='Running build' title='Image tag: {version}'>"
         f"<b>{env}</b> &middot; <code>{build_label}</code></footer>"
         "</body></html>"
@@ -71,9 +95,22 @@ async def health():
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     content = """
-    <p>Welcome to the Complaint Clock Keeper application.</p>
-    <p><a href="/log-complaint">Log a new complaint</a></p>
-    <p><a href="/view-complaint">View an existing complaint</a></p>
+    <div class="navigation">
+        <a href="/log-complaint">Log a New Complaint</a>
+        <a href="/view-complaint">View Existing Complaint</a>
+    </div>
+    <div class="complaint-details">
+        <h3>About This Application</h3>
+        <p>Welcome to the Complaint Clock Keeper application. This system helps track and manage customer complaints 
+        with automatic classification and regulatory deadline tracking.</p>
+        <p><strong>Key Features:</strong></p>
+        <ul>
+            <li>Unique complaint tracking with CLK-YYYY-XXXX ticket numbers</li>
+            <li>Automatic classification by product, issue type, and urgency</li>
+            <li>56-day regulatory deadline monitoring</li>
+            <li>Draft acknowledgment letter generation</li>
+        </ul>
+    </div>
     """
     return HTMLResponse(content=page("Home", content), headers={"Cache-Control": "no-store"})
 
@@ -81,9 +118,10 @@ async def home(request: Request):
 async def log_complaint_form(request: Request):
     content = """
     <form method="POST" action="/log-complaint">
+        <h3>Log New Complaint</h3>
         <div>
             <label for="complaint_text">Complaint Text:</label>
-            <textarea id="complaint_text" name="complaint_text" rows="4" required></textarea>
+            <textarea id="complaint_text" name="complaint_text" rows="6" required placeholder="Please describe the customer's complaint in detail..."></textarea>
         </div>
         <div>
             <label for="received_date">Received Date:</label>
@@ -101,6 +139,7 @@ async def log_complaint_form(request: Request):
             </select>
         </div>
         <button type="submit">Log Complaint</button>
+        <button type="button" class="secondary" onclick="window.location.href='/'">Cancel</button>
     </form>
     <script>
         // Set default date to today
@@ -138,9 +177,11 @@ async def log_complaint(
             <p class="ticket-display">Ticket Number: {html.escape(ticket_number)}</p>
             <p>Classification will be processed in the background.</p>
         </div>
-        <p><a href="/complaint?ticket_number={html.escape(ticket_number)}">View Complaint</a></p>
-        <p><a href="/log-complaint">Log another complaint</a></p>
-        <p><a href="/">Return to home</a></p>
+        <div style="margin-top:1rem;">
+            <button onclick="window.location.href='/complaint?ticket_number={html.escape(ticket_number)}'">View Complaint</button>
+            <button class="secondary" onclick="window.location.href='/log-complaint'">Log Another Complaint</button>
+            <button class="secondary" onclick="window.location.href='/'">Return to Home</button>
+        </div>
         """
         return HTMLResponse(content=page("Complaint Logged", content), headers={"Cache-Control": "no-store"})
     except Exception as e:
@@ -148,7 +189,10 @@ async def log_complaint(
         <div class="error">
             <p>Error logging complaint: {html.escape(str(e))}</p>
         </div>
-        <p><a href="/log-complaint">Try again</a></p>
+        <div style="margin-top:1rem;">
+            <button onclick="window.location.href='/log-complaint'">Try Again</button>
+            <button class="secondary" onclick="window.location.href='/'">Return to Home</button>
+        </div>
         """
         return HTMLResponse(content=page("Error", content), headers={"Cache-Control": "no-store"})
 
@@ -156,11 +200,13 @@ async def log_complaint(
 async def view_complaint_form(request: Request):
     content = """
     <form method="GET" action="/complaint">
+        <h3>View Existing Complaint</h3>
         <div>
             <label for="ticket_number">Ticket Number:</label>
             <input type="text" id="ticket_number" name="ticket_number" placeholder="CLK-2027-0001" required>
         </div>
         <button type="submit">View Complaint</button>
+        <button type="button" class="secondary" onclick="window.location.href='/'">Cancel</button>
     </form>
     """
     return HTMLResponse(content=page("View Complaint", content), headers={"Cache-Control": "no-store"})
@@ -175,9 +221,20 @@ async def view_complaint(ticket_number: str):
             classification_html = f"""
             <div class="classification">
                 <h4>Classification</h4>
-                <p><strong>Product:</strong> {html.escape(complaint['product'])}</p>
-                <p><strong>Issue Type:</strong> {html.escape(complaint['issue_type'])}</p>
-                <p><strong>Urgency:</strong> {html.escape(complaint['urgency'])}</p>
+                <div class="complaint-meta">
+                    <div class="complaint-meta-item">
+                        <strong>Product</strong>
+                        <span>{html.escape(complaint['product'])}</span>
+                    </div>
+                    <div class="complaint-meta-item">
+                        <strong>Issue Type</strong>
+                        <span>{html.escape(complaint['issue_type'])}</span>
+                    </div>
+                    <div class="complaint-meta-item">
+                        <strong>Urgency</strong>
+                        <span>{html.escape(complaint['urgency'])}</span>
+                    </div>
+                </div>
                 """
             
             # Add flags if any are set
@@ -190,10 +247,10 @@ async def view_complaint(ticket_number: str):
                 flags.append('<span class="flag">Systemic</span>')
             
             if flags:
-                classification_html += f'<p><strong>Flags:</strong> {" ".join(flags)}</p>'
+                classification_html += f'<div><strong>Flags:</strong> {" ".join(flags)}</div>'
             
             if complaint.get("classification_reasons"):
-                classification_html += f'<p><strong>Reasons:</strong> {html.escape(complaint["classification_reasons"])}</p>'
+                classification_html += f'<div><strong>Reasons:</strong> {html.escape(complaint["classification_reasons"])}</div>'
             
             if complaint.get("key_facts"):
                 try:
@@ -202,7 +259,7 @@ async def view_complaint(ticket_number: str):
                         key_facts = json.loads(key_facts)
                     if key_facts:
                         facts_html = "".join([f"<li>{html.escape(str(fact))}</li>" for fact in key_facts])
-                        classification_html += f'<p><strong>Key Facts:</strong><ul>{facts_html}</ul></p>'
+                        classification_html += f'<div><strong>Key Facts:</strong><ul>{facts_html}</ul></div>'
                 except:
                     pass
             
@@ -210,16 +267,28 @@ async def view_complaint(ticket_number: str):
             classification_section = classification_html
         
         content = f"""
-        <div>
-            <h3>Ticket: {html.escape(complaint['ticket_number'])}</h3>
-            <p><strong>Received Date:</strong> {html.escape(complaint['received_date'])}</p>
-            <p><strong>Channel:</strong> {html.escape(complaint['channel'])}</p>
+        <div class="complaint-details">
+            <h3>Complaint Details: {html.escape(complaint['ticket_number'])}</h3>
+            <div class="complaint-meta">
+                <div class="complaint-meta-item">
+                    <strong>Received Date</strong>
+                    <span>{html.escape(complaint['received_date'])}</span>
+                </div>
+                <div class="complaint-meta-item">
+                    <strong>Channel</strong>
+                    <span>{html.escape(complaint['channel'])}</span>
+                </div>
+            </div>
             {classification_section}
-            <p><strong>Complaint Text:</strong></p>
-            <div style="padding:1rem;background:#f5f5f5;border-radius:4px;white-space:pre-wrap;">{html.escape(complaint['complaint_text'])}</div>
+            <div>
+                <strong>Complaint Text:</strong>
+                <div style="padding:1rem;background:#f5f5f5;border-radius:4px;white-space:pre-wrap;margin-top:0.5rem;">{html.escape(complaint['complaint_text'])}</div>
+            </div>
+            <div style="margin-top:2rem;">
+                <button onclick="window.location.href='/view-complaint'">View Another Complaint</button>
+                <button class="secondary" onclick="window.location.href='/'">Return to Home</button>
+            </div>
         </div>
-        <p><a href="/view-complaint">View another complaint</a></p>
-        <p><a href="/">Return to home</a></p>
         """
         return HTMLResponse(content=page("Complaint Details", content), headers={"Cache-Control": "no-store"})
     else:
@@ -227,8 +296,10 @@ async def view_complaint(ticket_number: str):
         <div class="error">
             <p>Complaint with ticket number "{html.escape(ticket_number)}" not found.</p>
         </div>
-        <p><a href="/view-complaint">Try again</a></p>
-        <p><a href="/">Return to home</a></p>
+        <div style="margin-top:1rem;">
+            <button onclick="window.location.href='/view-complaint'">Try Again</button>
+            <button class="secondary" onclick="window.location.href='/'">Return to Home</button>
+        </div>
         """
         return HTMLResponse(content=page("Complaint Not Found", content), headers={"Cache-Control": "no-store"})
 

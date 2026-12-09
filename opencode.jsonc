@@ -19,7 +19,7 @@
       "models": {
         "coder": {
           // [FACILITATOR SETUP] replaced at staging with the endpoint's model name
-          "modelID": "nai-uep-aws-1",
+          "modelID": "db-uep-1",
           "name": "Lab model (private endpoint)"
         }
       }

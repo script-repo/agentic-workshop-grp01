@@ -71,4 +71,6 @@ The five stories in `spec.md` each have a passing check; `/health` works; the ap
 <!-- LAB-AGENT-PACK:END -->
 
 ## Decisions log (agents append one line per decision: date, who, decision)
-- (empty)
+- 2026-12-09, AI Agent, Implemented Story 1: Added functionality to log complaints with text, received date, and channel, generating unique ticket numbers in format CLK-YEAR-XXXX
+- 2026-12-09, AI Agent, Implemented Story 2: Added automatic classification of complaints by product, issue type, urgency, and flags using both mock LLM and real LLM endpoints
+- 2026-12-09, AI Agent, Updated UI design to match BMO's brand colors and styling for a more professional appearance
