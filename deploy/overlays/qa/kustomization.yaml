@@ -7,7 +7,7 @@ resources:
 images:
   - name: ghcr.io/script-repo/agentic-workshop-grp01
     newName: ghcr.io/script-repo/agentic-workshop-grp01
-    newTag: __SEED_TAG__
+    newTag: main-3406c54-1796789363
 configMapGenerator:
   - name: day56-config
     literals:
