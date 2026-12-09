@@ -9,10 +9,11 @@ import sqlite3
 import re
 from datetime import date, timedelta
 
-# Import our functions directly from the main file
+# Import our functions from the appropriate modules
 import sys
 sys.path.insert(0, '..')
-from app.main import mock_classify, deadline_for, days_remaining, extract_key_facts
+from app.inference import mock_classify, extract_key_facts
+from app.deadline import deadline_for, days_remaining
 
 class TestStory1(unittest.TestCase):
     """Tests for Story 1: Record a complaint."""

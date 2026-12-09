@@ -16,10 +16,11 @@ from contextlib import redirect_stdout, redirect_stderr
 sys.path.insert(0, '.')
 
 # Import our application functions
-from app.main import (
-    mock_classify, deadline_for, days_remaining, local_today, 
-    extract_key_facts, draft_acknowledgement, init_db
-)
+from app.inference import mock_classify, extract_key_facts
+from app.deadline import deadline_for, days_remaining, local_today
+from app.letter import draft_acknowledgement
+from app.store import db
+from app.main import init_db
 
 class TestStory1(unittest.TestCase):
     """Tests for Story 1: Record a complaint."""
