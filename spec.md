@@ -4,7 +4,7 @@ Status: draft | agreed (Spec Owner initials + time)
 ## Story 1: Log a complaint and see it saved
 As a complaint analyst, I want to enter a complaint's text, received date, and channel, so that I can track it with a unique ID.
 ### Checks
-- [ ] Given I entered "Customer was charged $50 overdraft fee without authorization" as complaint text, 2027-01-10 as received date, and "web" as channel, when I save it, then I see confirmation with ticket number "CLK-2027-0001".
+- [x] Given I entered "Customer was charged $50 overdraft fee without authorization" as complaint text, 2027-01-10 as received date, and "web" as channel, when I save it, then I see confirmation with ticket number "CLK-2027-0001".
 ### Not in this story
 - Classification of the complaint
 - Deadline calculation
@@ -13,7 +13,7 @@ As a complaint analyst, I want to enter a complaint's text, received date, and c
 ## Story 2: View automatic classification
 As a complaint analyst, I want to see the complaint automatically classified, so that I can prioritize and route it appropriately.
 ### Checks
-- [ ] Given a complaint about unauthorized overdraft fees received on 2027-01-10, when I view it, then I see product="chequing_savings", issue_type="fees_charges", urgency="medium", and no flags set.
+- [x] Given a complaint about unauthorized overdraft fees received on 2027-01-10, when I view it, then I see product="chequing_savings", issue_type="fees_charges", urgency="medium", and no flags set.
 ### Not in this story
 - Deadline calculation
 - Letter drafting
