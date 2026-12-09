@@ -16,7 +16,7 @@ from contextlib import redirect_stdout, redirect_stderr
 sys.path.insert(0, '.')
 
 # Import our application functions
-from app.inference import mock_classify, extract_key_facts
+from app.inference import mock_classify
 from app.deadline import deadline_for, days_remaining, local_today
 from app.letter import draft_acknowledgement
 from app.store import db

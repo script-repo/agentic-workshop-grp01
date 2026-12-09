@@ -12,7 +12,7 @@ from datetime import date, timedelta
 # Import our functions from the appropriate modules
 import sys
 sys.path.insert(0, '..')
-from app.inference import mock_classify, extract_key_facts
+from app.inference import mock_classify
 from app.deadline import deadline_for, days_remaining
 
 class TestStory1(unittest.TestCase):
