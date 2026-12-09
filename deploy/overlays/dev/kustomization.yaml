@@ -7,7 +7,7 @@ resources:
 images:
   - name: ghcr.io/script-repo/agentic-workshop-grp01
     newName: ghcr.io/script-repo/agentic-workshop-grp01 # {"$imagepolicy": "kommander-flux:day56-grp01-dev:name"}
-    newTag: main-3406c54-1796789363 # {"$imagepolicy": "kommander-flux:day56-grp01-dev:tag"}
+    newTag: main-074cfbd-1796806723 # {"$imagepolicy": "kommander-flux:day56-grp01-dev:tag"}
 configMapGenerator:
   - name: day56-config
     literals:
