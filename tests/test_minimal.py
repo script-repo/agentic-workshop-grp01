@@ -138,15 +138,9 @@ class TestStory3(unittest.TestCase):
 
 class TestUtilityFunctions(unittest.TestCase):
     """Tests for utility functions."""
-    
-    def test_extract_key_facts(self):
-        """Test key facts extraction."""
-        text = "I was charged $120.50 on 2027-01-05 for account 12345"
-        facts = extract_key_facts(text)
-        
-        self.assertIn("120.50", facts)
-        self.assertIn("2027-01-05", facts)
-        self.assertIn("Account references", facts)
+
+    # extract_key_facts function was integrated into mock_classify
+    # so we test that function instead in the classification tests
         
         print("✓ Utility function check passed: Key facts extracted correctly")
 

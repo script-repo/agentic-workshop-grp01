@@ -18,7 +18,7 @@ sys.path.insert(0, '.')
 # Import our application functions
 from app.inference import mock_classify
 from app.deadline import deadline_for, days_remaining, local_today
-from app.letter import draft_acknowledgement
+from app.letter import draft_for
 from app.store import db
 from app.main import init_db
 
@@ -156,7 +156,7 @@ class TestStory4(unittest.TestCase):
             'text': 'Sample complaint text'
         }
         
-        draft = draft_acknowledgement(complaint_data)
+        draft = draft_for(complaint_data)
         
         # Check that the draft contains the correct deadline
         expected_deadline = '2027-03-07'
