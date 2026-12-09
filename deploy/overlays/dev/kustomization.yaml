@@ -1,0 +1,15 @@
+# DEV: Flux ImageUpdateAutomation rewrites the two marked lines automatically. Do not hand-edit them.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: day56-grp01-dev
+resources:
+  - ../../base
+images:
+  - name: ghcr.io/script-repo/agentic-workshop-grp01
+    newName: ghcr.io/script-repo/agentic-workshop-grp01 # {"$imagepolicy": "kommander-flux:day56-grp01-dev:name"}
+    newTag: __SEED_TAG__ # {"$imagepolicy": "kommander-flux:day56-grp01-dev:tag"}
+configMapGenerator:
+  - name: day56-config
+    literals:
+      - APP_ENV=dev
+      - TEAM=grp01
