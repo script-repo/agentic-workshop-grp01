@@ -13,3 +13,4 @@ configMapGenerator:
     literals:
       - APP_ENV=dev
       - TEAM=grp01
+      - MOCK_LLM=1
